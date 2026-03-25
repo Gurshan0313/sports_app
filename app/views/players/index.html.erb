@@ -1,0 +1,40 @@
+<h1 class="mb-4">All Players</h1>
+
+<div class="row mb-4">
+  <div class="col-md-6">
+    <!-- Simple Search -->
+    <%= form_tag players_path, method: :get, class: "d-flex" do %>
+      <%= text_field_tag :search, params[:search], placeholder: "Search by name...", class: "form-control me-2" %>
+      <%= submit_tag "Search", class: "btn btn-primary" %>
+    <% end %>
+  </div>
+  <div class="col-md-6">
+    <!-- Hierarchical Search (filter by team) -->
+    <%= form_tag players_path, method: :get, class: "d-flex" do %>
+      <%= select_tag :team_id, options_from_collection_for_select(Team.all, :id, :name, params[:team_id]), include_blank: "All Teams", class: "form-select me-2" %>
+      <%= submit_tag "Filter", class: "btn btn-secondary" %>
+    <% end %>
+  </div>
+</div>
+
+<div class="row">
+  <% @players.each do |player| %>
+    <div class="col-md-4 mb-4">
+      <div class="card h-100">
+        <div class="card-body">
+          <h5 class="card-title"><%= link_to player.name, player_path(player) %></h5>
+          <p class="card-text">
+            <strong>Team:</strong> <%= link_to player.team.name, team_path(player.team) %><br>
+            <strong>Position:</strong> <%= link_to player.position.name, position_path(player.position) %><br>
+            <strong>Jersey #:</strong> <%= player.jersey_number %>
+          </p>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div>
+
+<!-- Pagination -->
+<div class="d-flex justify-content-center">
+  <%= paginate @players %>
+</div>

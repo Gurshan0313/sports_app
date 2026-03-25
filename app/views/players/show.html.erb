@@ -1,0 +1,24 @@
+<div class="row">
+  <div class="col-md-8 offset-md-2">
+    <div class="card">
+      <div class="card-header">
+        <h2><%= @player.name %></h2>
+      </div>
+      <div class="card-body">
+        <p><strong>Team:</strong> <%= link_to @player.team.name, team_path(@player.team) %></p>
+        <p><strong>Position:</strong> <%= link_to @player.position.name, position_path(@player.position) %></p>
+        <p><strong>Jersey Number:</strong> <%= @player.jersey_number %></p>
+        <p><strong>Description:</strong></p>
+        <!-- ERB conditional: show description only if present -->
+        <% if @player.description.present? %>
+          <p><%= @player.description %></p>
+        <% else %>
+          <p class="text-muted">No description available for this player.</p>
+        <% end %>
+      </div>
+      <div class="card-footer">
+        <%= link_to "Back to all players", players_path, class: "btn btn-secondary" %>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,28 @@
+<div class="row">
+  <div class="col-md-12">
+    <h1>About This Project</h1>
+    <h3>Data Sources</h3>
+    <p>This application uses two data sources:</p>
+    <ul>
+      <li><strong>Faker gem</strong> – generates 20 team names and 180 player names with random jersey numbers and descriptions.</li>
+      <li><strong>CSV file (db/positions.csv)</strong> – provides 5 standard soccer positions.</li>
+    </ul>
+    <p>Total seeded rows: 20 teams + 5 positions + 180 players = 205 rows.</p>
+
+    <h3>Database ERD</h3>
+    <p>The database consists of three tables:</p>
+    <ul>
+      <li><strong>teams</strong> – id, name, timestamps</li>
+      <li><strong>positions</strong> – id, name, timestamps</li>
+      <li><strong>players</strong> – id, name, jersey_number, description, team_id (foreign key), position_id (foreign key), timestamps</li>
+    </ul>
+    <p>Associations:</p>
+    <ul>
+      <li>Team has_many players</li>
+      <li>Position has_many players</li>
+      <li>Player belongs_to team and belongs_to position</li>
+    </ul>
+    <p>This provides two one-to-many relationships.</p>
+    <p>You can optionally include an image of an ERD diagram here.</p>
+  </div>
+</div>
